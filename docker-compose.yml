@@ -1,0 +1,31 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      # Local development only. The port is bound to this machine.
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: property_brain
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      # -h forces TCP, so the check fails until first-time setup has finished.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "property_brain"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # Optional containerized app: docker compose run --rm app node dist/cli/ingest.js
+  app:
+    build: .
+    profiles: ["app"]
+    stdin_open: true
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@db:5432/property_brain
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:

@@ -1,0 +1,12 @@
+[
+  {"question": "When is rent late at Maple Court?", "expected": "maple-court.md"},
+  {"question": "How many pets can a tenant keep?", "expected": "maple-court.md"},
+  {"question": "Who pays the water bill at Cedar Row?", "expected": "cedar-row.md"},
+  {"question": "How early do we send lease renewal offers?", "expected": "cedar-row.md"},
+  {"question": "How fast must we respond to a gas smell?", "expected": "maintenance.md"},
+  {"question": "What repair cost needs owner approval?", "expected": "maintenance.md"},
+  {"question": "Which plumber takes after-hours calls?", "expected": "vendors.md"},
+  {"question": "Who can fix a tripping breaker panel?", "expected": "vendors.md"},
+  {"question": "What is the follow-up schedule for a seller lead who does not reply?", "expected": "lead-follow-up.md"},
+  {"question": "What do we do when someone asks us to stop contacting them?", "expected": "lead-follow-up.md"}
+]

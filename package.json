@@ -1,0 +1,36 @@
+{
+  "name": "property-brain-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@types/node": "^22.20.7",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9",
+    "vitest": "^5.1.2"
+  },
+  "description": "Demo MCP server: hybrid search over real estate documents (Postgres + pgvector), LLM routing and human-approved actions",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "start": "node dist/main.js",
+    "db:migrate": "tsx src/cli/migrate.ts",
+    "ingest": "tsx src/cli/ingest.ts",
+    "demo": "tsx src/cli/demo.ts",
+    "review": "tsx src/cli/review.ts",
+    "eval": "tsx src/cli/eval.ts",
+    "test": "vitest run",
+    "test:unit": "vitest run test/unit",
+    "check": "npm run typecheck && npm test && npm run build"
+  }
+}
